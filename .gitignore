@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+# build / temp
+build/
+dist/
+temp/
+*.log
+
+# local tool downloads
+vendor/_download/gh*
+vendor/_download/*.tgz

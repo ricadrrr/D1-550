@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1290 734" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="硬件拓扑图" style="display:block;height:auto;font-family:PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif">
+<title>Go2 EDU + D1-550 硬件拓扑</title>
+<desc>狗与臂两大硬件块之间的信号接口与供电关系</desc>
+<defs><marker id="a35597f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#35597f"/></marker><marker id="ac85a17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c85a17"/></marker></defs>
+<text x="40" y="52" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="26" font-weight="700" fill="#16202b">硬件拓扑 · Go2 EDU + D1-550</text>
+<text x="40" y="82" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="15" fill="#5d6a76">按硬件分两块：狗与臂。细线 = 信号（标注接口协议），粗橙线 = 电源</text>
+<rect x="40" y="110" width="790" height="490" rx="18" fill="#f5f9fe" stroke="#8fb0d6" stroke-width="1.8"/>
+<text x="64" y="144" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="18" font-weight="700" fill="#2c5c8a">狗 · Go2 EDU</text>
+<rect x="950" y="110" width="300" height="490" rx="18" fill="#fffaf3" stroke="#d8bb8f" stroke-width="1.8"/>
+<text x="974" y="144" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="18" font-weight="700" fill="#8a5f27">臂 · D1-550</text>
+<rect x="60" y="190" width="180" height="88" rx="10" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.9"/>
+<text x="150.0" y="232.0" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="16" font-weight="600" fill="#16202b" text-anchor="middle">前置相机</text>
+<text x="150.0" y="256.0" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14" fill="#5d6a76" text-anchor="middle">传感器型号未公开</text>
+<rect x="320" y="175" width="220" height="100" rx="10" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.9"/>
+<text x="430.0" y="223.0" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="17" font-weight="600" fill="#16202b" text-anchor="middle">狗控制器</text>
+<text x="430.0" y="247.0" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14" fill="#5d6a76" text-anchor="middle">RK3588S · 8+64G</text>
+<rect x="600" y="175" width="220" height="100" rx="10" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.9"/>
+<text x="710.0" y="223.0" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="17" font-weight="600" fill="#16202b" text-anchor="middle">算力板 + 扩展板</text>
+<text x="710.0" y="247.0" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14" fill="#5d6a76" text-anchor="middle">Orin NX 16GB · 100 TOPS</text>
+<rect x="320" y="430" width="220" height="100" rx="10" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.9"/>
+<text x="430.0" y="478.0" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="17" font-weight="600" fill="#16202b" text-anchor="middle">12× 关节电机</text>
+<text x="430.0" y="502.0" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14" fill="#5d6a76" text-anchor="middle">4 腿 × 3</text>
+<rect x="620" y="430" width="180" height="100" rx="10" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.9"/>
+<text x="710.0" y="478.0" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="17" font-weight="600" fill="#16202b" text-anchor="middle">Go2 电池</text>
+<text x="710.0" y="502.0" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14" fill="#5d6a76" text-anchor="middle">15000 mAh · 28.8 V</text>
+<rect x="1000" y="175" width="200" height="100" rx="10" fill="#ffffff" stroke="#b08442" stroke-width="1.9"/>
+<text x="1100.0" y="223.0" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="17" font-weight="600" fill="#16202b" text-anchor="middle">臂控制器</text>
+<text x="1100.0" y="247.0" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14" fill="#5d6a76" text-anchor="middle">Amlogic S905X3 · 2G</text>
+<rect x="1000" y="300" width="160" height="100" rx="10" fill="#ffffff" stroke="#b08442" stroke-width="1.9"/>
+<text x="1080.0" y="348.0" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="16" font-weight="600" fill="#16202b" text-anchor="middle">臂端相机</text>
+<text x="1080.0" y="372.0" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14" fill="#5d6a76" text-anchor="middle">型号待确认</text>
+<rect x="1000" y="450" width="200" height="100" rx="10" fill="#ffffff" stroke="#b08442" stroke-width="1.9"/>
+<text x="1100.0" y="498.0" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="17" font-weight="600" fill="#16202b" text-anchor="middle">7× 总线舵机</text>
+<text x="1100.0" y="522.0" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14" fill="#5d6a76" text-anchor="middle">FashionStar · J0–J6</text>
+<path d="M 240 234 L 320 234" fill="none" stroke="#35597f" stroke-width="2.4" marker-end="url(#a35597f)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="280" y="219" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14" fill="#35597f" text-anchor="middle" font-weight="500">CSI</text>
+<path d="M 540 225 L 600 225" fill="none" stroke="#35597f" stroke-width="2.4" marker-end="url(#a35597f)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="570" y="211" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14" fill="#35597f" text-anchor="middle" font-weight="500">以太网</text>
+<path d="M 430 275 L 430 430" fill="none" stroke="#35597f" stroke-width="2.4" marker-end="url(#a35597f)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="443" y="360" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14" fill="#35597f" text-anchor="start" font-weight="500">CAN</text>
+<path d="M 620 470 L 590 470 L 590 320 L 500 320 L 500 275" fill="none" stroke="#c85a17" stroke-width="2.4" marker-end="url(#ac85a17)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="578" y="412" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14" fill="#c85a17" text-anchor="end" font-weight="500">电源</text>
+<path d="M 710 430 L 710 280" fill="none" stroke="#c85a17" stroke-width="2.4" marker-end="url(#ac85a17)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="698" y="366" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14" fill="#c85a17" text-anchor="end" font-weight="500">电源</text>
+<path d="M 820 210 L 1000 210" fill="none" stroke="#35597f" stroke-width="2.4" marker-end="url(#a35597f)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="910" y="196" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14" fill="#35597f" text-anchor="middle" font-weight="500">以太网</text>
+<path d="M 820 250 L 1000 250" fill="none" stroke="#c85a17" stroke-width="2.4" marker-end="url(#ac85a17)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="910" y="276" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14" fill="#c85a17" text-anchor="middle" font-weight="500">电源 24 V</text>
+<path d="M 1185 275 L 1185 450" fill="none" stroke="#35597f" stroke-width="2.4" marker-end="url(#a35597f)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1190" y="372" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14" fill="#35597f" text-anchor="start" font-weight="500">USART</text>
+<path d="M 1000 350 L 740 350 L 740 275" fill="none" stroke="#35597f" stroke-width="2.4" marker-end="url(#a35597f)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="762" y="340" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14" fill="#35597f" text-anchor="start" font-weight="500">USB</text>
+<line x1="42" y1="620" x2="92" y2="620" stroke="#35597f" stroke-width="2.4"/>
+<text x="102" y="625" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14.5" fill="#5d6a76">信号（接口协议）</text>
+<line x1="242" y1="620" x2="292" y2="620" stroke="#c85a17" stroke-width="4"/>
+<text x="302" y="625" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14.5" fill="#5d6a76">电源</text>
+<text x="40" y="662" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12.5" fill="#8b95a1">型号来源：RK3588S 见第三方拆解报告；Amlogic S905X3 由臂内 /proc/device-tree 实测；Orin NX 16GB 为官方扩展坞配置。</text>
+<text x="40" y="683" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12.5" fill="#8b95a1">前置相机传感器与 FashionStar 舵机型号官方未公开（臂内无头文件、拆解未拍到丝印）；CAN / CSI 为行业惯例推断。</text>
+<text x="40" y="704" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12.5" fill="#8b95a1">臂端相机尚未接线：Orin 与臂控制器两侧 USB 均只枚举到 root hub，无 /dev/video*。</text>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1000" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="控制信号流图" style="display:block;height:auto;font-family:PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif">
+<title>控制信号流：本体与机械臂下行链 + 状态上行</title>
+<desc>控制器下发本体与机械臂指令，关节状态与相机图像沿两侧上行通道返回控制器</desc>
+<defs><marker id="a2c5c8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2c5c8a"/></marker><marker id="ab06a1f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b06a1f"/></marker><marker id="a2f7d63" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2f7d63"/></marker></defs>
+<text x="40" y="50" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="26" font-weight="700" fill="#16202b">控制信号流 · 本体与机械臂</text>
+<text x="40" y="80" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14.5" fill="#55616e">中间两条下行链（蓝 = 本体，橙 = 机械臂），两侧为上行观测通道（绿）　·　箭头旁标注 = 信号形式 / 频率 / DDS 话题</text>
+<rect x="40" y="104" width="1400" height="82" rx="12" fill="#f4f6f9" stroke="#3d4854" stroke-width="2"/>
+<text x="64" y="138" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="19" font-weight="700" fill="#16202b">控制器 · 我们的程序（跑在 Orin NX 16GB 上）</text>
+<text x="64" y="165" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="13.5" fill="#55616e">所有观测在此汇聚、所有指令由此下发；控制器内部结构本节不展开</text>
+<text x="280" y="228" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14.5" font-weight="700" fill="#2c5c8a">本体 · 下行</text>
+<rect x="280" y="252" width="400" height="76" rx="9" fill="#ffffff" stroke="#2c5c8a" stroke-width="1.9"/>
+<text x="296" y="280" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="16.5" font-weight="600" fill="#2c5c8a">规划算法（本体轨迹）</text>
+<text x="296" y="302" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12.5" fill="#55616e">全局路径 / 速度指令 · Nav 或自写</text>
+<rect x="280" y="388" width="400" height="76" rx="9" fill="#ffffff" stroke="#2c5c8a" stroke-width="1.9"/>
+<text x="296" y="416" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="16.5" font-weight="600" fill="#2c5c8a">轨迹跟踪控制</text>
+<text x="296" y="438" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12.5" fill="#55616e">把期望轨迹转成当前时刻的跟踪目标</text>
+<rect x="280" y="524" width="400" height="76" rx="9" fill="#ffffff" stroke="#2c5c8a" stroke-width="1.9"/>
+<text x="296" y="552" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="16.5" font-weight="600" fill="#2c5c8a">RL 策略（walk-these-ways）</text>
+<text x="296" y="574" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12.5" fill="#55616e">策略网络 · dt = 0.02 s，即 50 Hz</text>
+<rect x="280" y="660" width="400" height="76" rx="9" fill="#ffffff" stroke="#2c5c8a" stroke-width="1.9"/>
+<text x="296" y="688" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="16.5" font-weight="600" fill="#2c5c8a">DCU 运动控制板</text>
+<text x="296" y="710" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12.5" fill="#55616e">关节级闭环：q/dq/τ 目标 → 驱动电流</text>
+<rect x="280" y="796" width="400" height="76" rx="9" fill="#ffffff" stroke="#2c5c8a" stroke-width="1.9"/>
+<text x="296" y="824" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="16.5" font-weight="600" fill="#2c5c8a">12× 关节电机</text>
+<text x="296" y="846" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12.5" fill="#55616e">4 腿 × 3 · 每腿 CAN 从站</text>
+<path d="M 370 186 L 370 252" fill="none" stroke="#2c5c8a" stroke-width="2.3" marker-end="url(#a2c5c8a)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="386" y="224" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12" fill="#2c5c8a" text-anchor="start" font-weight="500">任务目标（事件触发）</text>
+<path d="M 370 328 L 370 388" fill="none" stroke="#2c5c8a" stroke-width="2.3" marker-end="url(#a2c5c8a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 370 464 L 370 524" fill="none" stroke="#2c5c8a" stroke-width="2.3" marker-end="url(#a2c5c8a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 370 600 L 370 660" fill="none" stroke="#2c5c8a" stroke-width="2.3" marker-end="url(#a2c5c8a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 370 736 L 370 796" fill="none" stroke="#2c5c8a" stroke-width="2.3" marker-end="url(#a2c5c8a)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="386" y="356" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12" fill="#2c5c8a" text-anchor="start" font-weight="500">期望轨迹：位置 / 速度 / 偏航</text>
+<text x="386" y="492" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12" fill="#2c5c8a" text-anchor="start" font-weight="500">跟踪指令 · 50 Hz</text>
+<text x="386" y="622" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12" fill="#2c5c8a" text-anchor="start" font-weight="500">rt/lowcmd · 500 Hz（实测 496 Hz）</text>
+<text x="386" y="643" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="11.5" fill="#2c5c8a" text-anchor="start" font-weight="500">q, dq, τ, kp, kd + mode/level</text>
+<text x="386" y="758" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12" fill="#2c5c8a" text-anchor="start" font-weight="500">CAN 帧 · 500 Hz</text>
+<text x="386" y="779" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="11.5" fill="#2c5c8a" text-anchor="start" font-weight="500">关节电流 / 位置闭环</text>
+<text x="740" y="228" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="14.5" font-weight="700" fill="#b06a1f">机械臂 · 下行</text>
+<rect x="740" y="252" width="400" height="76" rx="9" fill="#ffffff" stroke="#b06a1f" stroke-width="1.9"/>
+<text x="756" y="280" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="16.5" font-weight="600" fill="#b06a1f">机械臂轨迹规划</text>
+<text x="756" y="302" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12.5" fill="#55616e">抓取位姿 / 接近-抓取-撤离</text>
+<rect x="740" y="388" width="400" height="76" rx="9" fill="#ffffff" stroke="#b06a1f" stroke-width="1.9"/>
+<text x="756" y="416" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="16.5" font-weight="600" fill="#b06a1f">IK 逆运动学</text>
+<text x="756" y="438" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12.5" fill="#55616e">末端位姿 → 7 个关节角</text>
+<rect x="740" y="524" width="400" height="76" rx="9" fill="#ffffff" stroke="#b06a1f" stroke-width="1.9"/>
+<text x="756" y="552" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="16.5" font-weight="600" fill="#b06a1f">臂控制器（Amlogic S905X3）</text>
+<text x="756" y="574" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12.5" fill="#55616e">marm_communication · 只认 JSON</text>
+<rect x="740" y="660" width="400" height="76" rx="9" fill="#ffffff" stroke="#b06a1f" stroke-width="1.9"/>
+<text x="756" y="688" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="16.5" font-weight="600" fill="#b06a1f">7× 总线舵机（J0–J6）</text>
+<text x="756" y="710" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12.5" fill="#55616e">FashionStar · USART 115200</text>
+<path d="M 830 186 L 830 252" fill="none" stroke="#b06a1f" stroke-width="2.3" marker-end="url(#ab06a1f)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="846" y="224" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12" fill="#b06a1f" text-anchor="start" font-weight="500">抓取目标（事件触发）</text>
+<path d="M 830 328 L 830 388" fill="none" stroke="#b06a1f" stroke-width="2.3" marker-end="url(#ab06a1f)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 830 464 L 830 524" fill="none" stroke="#b06a1f" stroke-width="2.3" marker-end="url(#ab06a1f)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 830 600 L 830 660" fill="none" stroke="#b06a1f" stroke-width="2.3" marker-end="url(#ab06a1f)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="846" y="356" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12" fill="#b06a1f" text-anchor="start" font-weight="500">末端轨迹（笛卡尔）· 50 Hz</text>
+<text x="846" y="492" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12" fill="#b06a1f" text-anchor="start" font-weight="500">rt/arm_Command · ≤10 Hz</text>
+<text x="846" y="513" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="11.5" fill="#b06a1f" text-anchor="start" font-weight="500">JSON：funcode + angle0..6</text>
+<text x="846" y="622" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12" fill="#b06a1f" text-anchor="start" font-weight="500">USART 帧 · 10 Hz</text>
+<text x="846" y="643" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="11.5" fill="#b06a1f" text-anchor="start" font-weight="500">位置指令 + 舵机侧插值</text>
+<path d="M 190 880 L 190 188" fill="none" stroke="#2f7d63" stroke-width="3" marker-end="url(#a2f7d63)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 1230 880 L 1230 188" fill="none" stroke="#2f7d63" stroke-width="3" marker-end="url(#a2f7d63)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="214" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="13" font-weight="700" fill="#2f7d63" text-anchor="end">上行</text>
+<text x="1242" y="214" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="13" font-weight="700" fill="#2f7d63">上行</text>
+<path d="M 280 848 L 190 848" fill="none" stroke="#2f7d63" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="190" cy="848" r="4.2" fill="#2f7d63"/>
+<text x="40" y="806" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="11.5" fill="#2f7d63" text-anchor="start" font-weight="500">rt/lowstate · 500 Hz</text>
+<text x="40" y="825" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="11.5" fill="#2f7d63" text-anchor="start" font-weight="500">关节 / IMU / 足端力</text>
+<rect x="40" y="654" width="132" height="84" rx="9" fill="#ffffff" stroke="#2f7d63" stroke-width="1.9" stroke-dasharray="6 4"/>
+<text x="56" y="682" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="15" font-weight="600" fill="#2f7d63">前视相机</text>
+<text x="56" y="704" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12.5" fill="#55616e">1080p · 14 fps</text>
+<text x="56" y="723" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12.5" fill="#55616e">拉取式</text>
+<path d="M 172 700 L 190 700" fill="none" stroke="#2f7d63" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="190" cy="700" r="4.2" fill="#2f7d63"/>
+<path d="M 1140 690 L 1230 690" fill="none" stroke="#2f7d63" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1230" cy="690" r="4.2" fill="#2f7d63"/>
+<text x="1242" y="648" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="11.5" fill="#2f7d63" text-anchor="start" font-weight="500">current_servo_angle</text>
+<text x="1242" y="667" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="11.5" fill="#2f7d63" text-anchor="start" font-weight="500">10 Hz · 7 舵机角度</text>
+<rect x="1250" y="720" width="176" height="84" rx="9" fill="#ffffff" stroke="#2f7d63" stroke-width="1.9" stroke-dasharray="6 4"/>
+<text x="1266" y="748" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="15" font-weight="600" fill="#2f7d63">臂端相机</text>
+<text x="1266" y="770" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12.5" fill="#55616e">USB · 待接线</text>
+<path d="M 1250 762 L 1230 762" fill="none" stroke="#2f7d63" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1230" cy="762" r="4.2" fill="#2f7d63"/>
+<line x1="60" y1="924" x2="112" y2="924" stroke="#2c5c8a" stroke-width="2.8"/>
+<text x="124" y="929" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="13.5" fill="#55616e">本体控制（下行）</text>
+<line x1="300" y1="924" x2="352" y2="924" stroke="#b06a1f" stroke-width="2.8"/>
+<text x="364" y="929" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="13.5" fill="#55616e">机械臂控制（下行）</text>
+<line x1="540" y1="924" x2="592" y2="924" stroke="#2f7d63" stroke-width="3.2"/>
+<text x="604" y="929" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="13.5" fill="#55616e">上行观测（硬件 → 控制器）</text>
+<rect x="806" y="915" width="18" height="18" rx="3" fill="none" stroke="#2f7d63" stroke-width="1.7" stroke-dasharray="5 3"/>
+<text x="834" y="929" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="13.5" fill="#55616e">虚线框 = 拉取式 / 待接线</text>
+<text x="60" y="970" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Source Han Sans SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif" font-size="12.5" fill="#8b95a1">频率均为实机实测（lowstate 500 Hz、sportmodestate 299 Hz、相机 ~14 fps、臂状态 10 Hz）；rt/lowcmd 为固件发布频率 500 Hz。DCU 与 CAN 为宇树内部实现，未拆机验证。</text>
+</svg>
