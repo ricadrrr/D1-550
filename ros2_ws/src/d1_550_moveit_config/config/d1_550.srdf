@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Semantic description for MoveIt. robot name must match URDF. -->
+<robot name="d1_550_description">
+
+  <group name="arm">
+    <chain base_link="base_link" tip_link="Empty_Link6"/>
+  </group>
+
+  <group name="gripper">
+    <joint name="Joint_L"/>
+    <joint name="Joint_R"/>
+  </group>
+
+  <group_state name="home" group="arm">
+    <joint name="Joint1" value="0"/>
+    <joint name="Joint2" value="0"/>
+    <joint name="Joint3" value="0"/>
+    <joint name="Joint4" value="0"/>
+    <joint name="Joint5" value="0"/>
+    <joint name="Joint6" value="0"/>
+  </group_state>
+
+  <group_state name="ready" group="arm">
+    <joint name="Joint1" value="0"/>
+    <joint name="Joint2" value="-0.5"/>
+    <joint name="Joint3" value="0.8"/>
+    <joint name="Joint4" value="0"/>
+    <joint name="Joint5" value="0.6"/>
+    <joint name="Joint6" value="0"/>
+  </group_state>
+
+  <group_state name="open" group="gripper">
+    <joint name="Joint_L" value="0.03"/>
+    <joint name="Joint_R" value="0.03"/>
+  </group_state>
+
+  <group_state name="close" group="gripper">
+    <joint name="Joint_L" value="0"/>
+    <joint name="Joint_R" value="0"/>
+  </group_state>
+
+  <end_effector name="d1_ee" parent_link="Empty_Link6" group="gripper" parent_group="arm"/>
+
+  <!-- Fixed base for arm-only planning -->
+  <virtual_joint name="virtual_joint" type="fixed" parent_frame="world" child_link="base_link"/>
+
+  <!-- Adjacent / never-collide pairs (mesh STL often over-reports contact) -->
+  <disable_collisions link1="base_link" link2="Empty_Link1" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="Empty_Link2" reason="Never"/>
+  <disable_collisions link1="Empty_Link1" link2="Empty_Link2" reason="Adjacent"/>
+  <disable_collisions link1="Empty_Link1" link2="Empty_Link3" reason="Never"/>
+  <disable_collisions link1="Empty_Link2" link2="Empty_Link3" reason="Adjacent"/>
+  <disable_collisions link1="Empty_Link2" link2="Empty_Link4" reason="Never"/>
+  <disable_collisions link1="Empty_Link3" link2="Empty_Link4" reason="Adjacent"/>
+  <disable_collisions link1="Empty_Link3" link2="Empty_Link5" reason="Never"/>
+  <disable_collisions link1="Empty_Link4" link2="Empty_Link5" reason="Adjacent"/>
+  <disable_collisions link1="Empty_Link4" link2="Empty_Link6" reason="Never"/>
+  <disable_collisions link1="Empty_Link5" link2="Empty_Link6" reason="Adjacent"/>
+  <disable_collisions link1="Empty_Link5" link2="Empty_Link_L" reason="Never"/>
+  <disable_collisions link1="Empty_Link5" link2="Empty_Link_R" reason="Never"/>
+  <disable_collisions link1="Empty_Link6" link2="Empty_Link_L" reason="Adjacent"/>
+  <disable_collisions link1="Empty_Link6" link2="Empty_Link_R" reason="Adjacent"/>
+  <disable_collisions link1="Empty_Link_L" link2="Empty_Link_R" reason="Default"/>
+
+</robot>

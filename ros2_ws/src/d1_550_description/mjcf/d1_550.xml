@@ -1,0 +1,157 @@
+<mujoco model="d1_550">
+  <!-- Fixed-base Unitree D1-550 from official URDF (Joint1..6 + gripper L/R). -->
+  <compiler angle="radian" meshdir="../meshes" autolimits="true"/>
+
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+
+  <default>
+    <default class="visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="2" rgba="0.79 0.82 0.93 1"/>
+    </default>
+    <default class="collision">
+      <geom type="mesh" group="3" rgba="0.5 0.5 0.5 0.3"/>
+    </default>
+    <default class="arm_hinge">
+      <joint type="hinge" damping="0.2" armature="0.01" frictionloss="0.05"/>
+    </default>
+    <default class="grip_slide">
+      <joint type="slide" damping="1.0" armature="0.001" frictionloss="0.1"/>
+    </default>
+    <default class="arm_motor">
+      <position kp="80" dampratio="1" inheritrange="1"/>
+    </default>
+    <default class="grip_motor">
+      <position kp="200" dampratio="1" inheritrange="1"/>
+    </default>
+  </default>
+
+  <asset>
+    <mesh name="base_link" file="base_link.STL"/>
+    <mesh name="Empty_Link1" file="Empty_Link1.STL"/>
+    <mesh name="Empty_Link2" file="Empty_Link2.STL"/>
+    <mesh name="Empty_Link3" file="Empty_Link3.STL"/>
+    <mesh name="Empty_Link4" file="Empty_Link4.STL"/>
+    <mesh name="Empty_Link5" file="Empty_Link5.STL"/>
+    <mesh name="Empty_Link6" file="Empty_Link6.STL"/>
+    <mesh name="Empty_Link_L" file="Empty_Link_L.STL"/>
+    <mesh name="Empty_Link_R" file="Empty_Link_R.STL"/>
+  </asset>
+
+  <worldbody>
+    <!-- Fixed base (arm-only). -->
+    <body name="base_link" pos="0 0 0">
+      <inertial pos="-9.0106e-05 -0.00012378 0.033469" mass="0.16964"
+                fullinertia="0.00030483 0.00031037 0.00050913 1.2051e-06 3.9736e-06 8.0144e-07"/>
+      <geom class="visual" mesh="base_link"/>
+      <geom class="collision" mesh="base_link"/>
+
+      <!-- Joint1: axis 0 0 -1 -->
+      <body name="Empty_Link1" pos="0 0 0.0738">
+        <inertial pos="-0.0030892 6.1834e-05 0.031665" mass="0.14706"
+                  fullinertia="7.8054e-05 6.6897e-05 7.0773e-05 1.9698e-10 -1.574e-08 -4.3439e-09"/>
+        <joint name="Joint1" class="arm_hinge" axis="0 0 -1" range="-2.36 2.36" actuatorfrcrange="-3.33 3.33"/>
+        <geom class="visual" mesh="Empty_Link1"/>
+        <geom class="collision" mesh="Empty_Link1"/>
+
+        <!-- Joint2 -->
+        <body name="Empty_Link2" pos="0 -0.0276 0.0578">
+          <inertial pos="5.7801e-05 0.027243 0.19413" mass="0.20987"
+                    fullinertia="0.00025832 0.00023175 6.5679e-05 -2.101e-11 -1.4864e-07 -4.425e-09"/>
+          <joint name="Joint2" class="arm_hinge" axis="0 1 0" range="-1.57 1.57" actuatorfrcrange="-3.33 3.33"/>
+          <geom class="visual" mesh="Empty_Link2"/>
+          <geom class="collision" mesh="Empty_Link2"/>
+
+          <!-- Joint3 -->
+          <body name="Empty_Link3" pos="0 -0.0004 0.27">
+            <inertial pos="0.016105 0.0275 0.044231" mass="0.064921"
+                      fullinertia="2.0648e-05 1.6024e-05 1.2186e-05 -3.9865e-11 -2.0913e-06 -5.5601e-11"/>
+            <joint name="Joint3" class="arm_hinge" axis="0 1 0" range="-1.57 1.57" actuatorfrcrange="-3.33 3.33"/>
+            <geom class="visual" mesh="Empty_Link3"/>
+            <geom class="collision" mesh="Empty_Link3"/>
+
+            <!-- Joint4 -->
+            <body name="Empty_Link4" pos="0.05 0.0275 0.041325">
+              <inertial pos="0.096072 3.157e-05 0.00025559" mass="0.081362"
+                        fullinertia="1.6724e-05 5.1663e-05 6.1415e-05 -5.5957e-08 9.45e-08 1.6089e-12"/>
+              <joint name="Joint4" class="arm_hinge" axis="1 0 0" range="-2.36 2.36" actuatorfrcrange="-1.67 1.67"/>
+              <geom class="visual" mesh="Empty_Link4"/>
+              <geom class="collision" mesh="Empty_Link4"/>
+
+              <!-- Joint5 -->
+              <body name="Empty_Link5" pos="0.15468 -0.0258 0.0001">
+                <inertial pos="0.044211 0.025813 0.0054296" mass="0.059846"
+                          fullinertia="1.4667e-05 1.2009e-05 9.9767e-06 -4.9109e-10 -4.7057e-07 1.4753e-09"/>
+                <joint name="Joint5" class="arm_hinge" axis="0 1 0" range="-1.57 1.57" actuatorfrcrange="-1.67 1.67"/>
+                <geom class="visual" mesh="Empty_Link5"/>
+                <geom class="collision" mesh="Empty_Link5"/>
+
+                <!-- Joint6 / EE -->
+                <body name="Empty_Link6" pos="0.0777 0.025822 -0.0010718">
+                  <inertial pos="0.03844 -0.00044094 0.0060952" mass="0.12117"
+                            fullinertia="0.00011988 3.2466e-05 0.0001058 -9.0166e-08 1.1937e-06 -2.1696e-09"/>
+                  <joint name="Joint6" class="arm_hinge" axis="1 0 0" range="-2.36 2.36" actuatorfrcrange="-1.67 1.67"/>
+                  <geom class="visual" mesh="Empty_Link6"/>
+                  <geom class="collision" mesh="Empty_Link6"/>
+                  <site name="ee" pos="0.08 0 0" size="0.01" rgba="1 0.2 0.2 0.8"/>
+
+                  <!-- Gripper left (prismatic +Y) -->
+                  <body name="Empty_Link_L" pos="0.0718 -0.033778 0.0031">
+                    <inertial pos="0.018562 -0.0073492 -0.0034988" mass="0.01333"
+                              fullinertia="1.0229e-06 2.3789e-06 1.8134e-06 -1.5002e-07 1.3407e-11 -1.3846e-14"/>
+                    <joint name="Joint_L" class="grip_slide" axis="0 1 0" range="0 0.033" actuatorfrcrange="-15 15"/>
+                    <geom class="visual" mesh="Empty_Link_L"/>
+                    <geom class="collision" mesh="Empty_Link_L"/>
+                  </body>
+
+                  <!-- Gripper right (prismatic -Y) -->
+                  <body name="Empty_Link_R" pos="0.0718 0.033022 0.0031">
+                    <inertial pos="0.018562 0.0073492 -0.0035012" mass="0.01333"
+                              fullinertia="1.0229e-06 2.3789e-06 1.8134e-06 1.5002e-07 -1.3407e-11 -1.3811e-14"/>
+                    <joint name="Joint_R" class="grip_slide" axis="0 -1 0" range="0 0.033" actuatorfrcrange="-15 15"/>
+                    <geom class="visual" mesh="Empty_Link_R"/>
+                    <geom class="collision" mesh="Empty_Link_R"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position class="arm_motor" name="Joint1" joint="Joint1"/>
+    <position class="arm_motor" name="Joint2" joint="Joint2"/>
+    <position class="arm_motor" name="Joint3" joint="Joint3"/>
+    <position class="arm_motor" name="Joint4" joint="Joint4"/>
+    <position class="arm_motor" name="Joint5" joint="Joint5"/>
+    <position class="arm_motor" name="Joint6" joint="Joint6"/>
+    <position class="grip_motor" name="Joint_L" joint="Joint_L"/>
+    <position class="grip_motor" name="Joint_R" joint="Joint_R"/>
+  </actuator>
+
+  <contact>
+    <exclude body1="base_link" body2="Empty_Link1"/>
+    <exclude body1="base_link" body2="Empty_Link2"/>
+    <exclude body1="Empty_Link1" body2="Empty_Link2"/>
+    <exclude body1="Empty_Link1" body2="Empty_Link3"/>
+    <exclude body1="Empty_Link2" body2="Empty_Link3"/>
+    <exclude body1="Empty_Link2" body2="Empty_Link4"/>
+    <exclude body1="Empty_Link3" body2="Empty_Link4"/>
+    <exclude body1="Empty_Link3" body2="Empty_Link5"/>
+    <exclude body1="Empty_Link4" body2="Empty_Link5"/>
+    <exclude body1="Empty_Link4" body2="Empty_Link6"/>
+    <exclude body1="Empty_Link5" body2="Empty_Link6"/>
+    <exclude body1="Empty_Link5" body2="Empty_Link_L"/>
+    <exclude body1="Empty_Link5" body2="Empty_Link_R"/>
+    <exclude body1="Empty_Link6" body2="Empty_Link_L"/>
+    <exclude body1="Empty_Link6" body2="Empty_Link_R"/>
+    <exclude body1="Empty_Link_L" body2="Empty_Link_R"/>
+  </contact>
+
+  <keyframe>
+    <key name="home" qpos="0 0 0 0 0 0 0 0"/>
+    <key name="ready" qpos="0 -0.5 0.8 0 0.6 0 0.03 0.03"/>
+  </keyframe>
+</mujoco>

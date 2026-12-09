@@ -1,0 +1,45 @@
+# Augment URDF limits for MoveIt time-parameterization (accel not in URDF).
+default_velocity_scaling_factor: 0.1
+default_acceleration_scaling_factor: 0.1
+
+joint_limits:
+  Joint1:
+    has_velocity_limits: true
+    max_velocity: 1.05
+    has_acceleration_limits: true
+    max_acceleration: 2.0
+  Joint2:
+    has_velocity_limits: true
+    max_velocity: 1.05
+    has_acceleration_limits: true
+    max_acceleration: 2.0
+  Joint3:
+    has_velocity_limits: true
+    max_velocity: 1.05
+    has_acceleration_limits: true
+    max_acceleration: 2.0
+  Joint4:
+    has_velocity_limits: true
+    max_velocity: 1.73
+    has_acceleration_limits: true
+    max_acceleration: 3.0
+  Joint5:
+    has_velocity_limits: true
+    max_velocity: 1.73
+    has_acceleration_limits: true
+    max_acceleration: 3.0
+  Joint6:
+    has_velocity_limits: true
+    max_velocity: 1.73
+    has_acceleration_limits: true
+    max_acceleration: 3.0
+  Joint_L:
+    has_velocity_limits: true
+    max_velocity: 0.02
+    has_acceleration_limits: true
+    max_acceleration: 0.05
+  Joint_R:
+    has_velocity_limits: true
+    max_velocity: 0.02
+    has_acceleration_limits: true
+    max_acceleration: 0.05

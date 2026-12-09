@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  URDF:
+    package: d1_550_description
+    relative_path: urdf/d1_550_description.urdf
+  SRDF:
+    relative_path: config/d1_550.srdf
+  CONFIG:
+    author_name: d1550
+    author_email: you@example.com
+    generated_timestamp: 1733730000
